@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simuladores L&L | Simracing de Ingeniería</title>
+    
+    <link rel="icon" href="logo_transparente1.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #d32f2f;
+            --dark: #121212;
+            --light: #f4f4f4;
+            --gray: #333;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light);
+            color: var(--dark);
+        }
+        
+        /* Encabezado */
+        header {
+            background-color: var(--dark);
+            color: white;
+            padding: 1rem 15px; /* Agregado un poco de padding lateral */
+            border-bottom: 4px solid var(--primary);
+        }
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 1000px;
+            margin: auto;
+            gap: 20px;
+        }
+        .header-logo {
+            height: 60px;
+            width: auto;
+        }
+        .header-content h1 {
+            margin: 0;
+            font-size: 2rem;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 20px;
+        }
+        
+        /* Sección Sobre Nosotros */
+        .about {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+        .about img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid var(--primary);
+            flex-shrink: 0; /* Evita que la foto se deforme */
+        }
+        .about-text h2 {
+            color: var(--primary);
+            margin-top: 0;
+        }
+        
+        /* Grilla de Productos */
+        h2.section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary);
+            display: inline-block;
+        }
+        .text-center { text-align: center; }
+        .grid {
+            display: grid;
+            /* Se ajustó el mínimo a 250px para pantallas más chicas */
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; /* Alinea los botones al fondo */
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            border-bottom: 4px solid var(--primary);
+        }
+        .card img {
+            width: 100%;
+            height: 200px;
+            background-color: #ddd;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-top: 15px;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%; /* Botón de ancho completo en tarjetas */
+            box-sizing: border-box;
+        }
+        
+        /* Vista de Producto Detalle */
+        #product-view {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .shipping-info {
+            background: #fff3cd;
+            color: #856404;
+            padding: 15px;
+            border-radius: 4px;
+            border-left: 5px solid #ffeeba;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+        .payment-methods {
+            font-weight: bold;
+            margin: 15px 0;
+            line-height: 1.6;
+        }
+        
+        /* Footer / Contacto */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 30px 20px;
+            background-color: var(--dark);
+            color: white;
+        }
+        .social-links a {
+            color: white;
+            font-size: 2.5rem; /* Íconos un poco más grandes para tocarlos fácil en celular */
+            margin: 0 15px;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .social-links a:hover {
+            color: var(--primary);
+        }
+
+        /* =========================================
+           ADAPTACIÓN PARA CELULARES Y TABLETS
+           ========================================= */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column; /* Apila el logo y el título */
+                gap: 10px;
+            }
+            .header-logo {
+                height: 50px; /* Achica un poquito el logo */
+            }
+            .header-content h1 {
+                font-size: 1.5rem; /* Achica el título principal */
+            }
+            
+            .about {
+                flex-direction: column; /* Pone la foto arriba y el texto abajo */
+                text-align: center;
+                padding: 20px;
+            }
+            .about img {
+                width: 150px; /* Achica la foto en celulares */
+                height: 150px;
+            }
+            .about-text h2 {
+                font-size: 1.5rem;
+            }
+
+            .container {
+                padding: 15px; /* Menos margen en los bordes de la pantalla */
+            }
+
+            h2.section-title {
+                font-size: 1.5rem;
+            }
+
+            .grid {
+                /* Fuerza a que haya una sola columna en celulares */
+                grid-template-columns: 1fr; 
+            }
+
+            #product-view {
+                padding: 20px;
+            }
+            
+            #detail-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <img src="logo_transparente1.png" alt="Logo Simuladores L&L" class="header-logo">
+            <h1>SIMULADORES L&L</h1>
+        </div>
+    </header>
+
+    <div class="container" id="home-view">
+        <section class="about">
+            <img src="foto-padre-hijo.jpg" alt="Lautaro y Adrián Logarzo">
+            <div class="about-text">
+                <h2>Diseño e Ingeniería al servicio del Simracing</h2>
+                <p>Somos <strong>Lautaro Logarzo</strong> (Ingeniero Mecánico) y <strong>Adrián Logarzo</strong> (Ingeniero Aeroespacial). Padre e hijo unidos para llevar el automovilismo virtual al siguiente nivel.</p>
+                <p>Nuestro proyecto nace con una misión clara: ofrecer simuladores construidos con materiales de primer nivel y un diseño estructural impecable, haciéndolos lo más accesibles posible. Ya sea que recién empieces o seas un piloto experimentado, tenemos la estructura perfecta para vos.</p>
+            </div>
+        </section>
+
+        <div class="text-center">
+            <h2 class="section-title">Nuestros Productos</h2>
+        </div>
+        <div class="grid">
+            <div class="card" onclick="showProduct('Estructura Base', 'Estructura construida íntegramente en perfilería de aluminio estructural BOSCH-REXROTH. Máxima rigidez y cero flexión. Compatible con la mayoría de volantes y pedales del mercado.', '$150.000 ARS')">
+                <img src="estructura.jpg" alt="Estructura Base">
+                <h3>Estructura Base (Aluminio)</h3>
+                <p>Perfilería BOSCH-REXROTH de alta resistencia.</p>
+                <button class="btn">Ver Detalle</button>
+            </div>
+            <div class="card" onclick="showProduct('Estructura + Butaca', 'Todo el diseño de nuestra estructura base de perfilería de aluminio, sumado a una butaca de competición ergonómica y regulable para que pases horas manejando con comodidad.', '$250.000 ARS')">
+                <img src="estructura-butaca.jpg" alt="Estructura + Butaca">
+                <h3>Estructura + Butaca</h3>
+                <p>Chasis de aluminio + Butaca de competición.</p>
+                <button class="btn">Ver Detalle</button>
+            </div>
+            <div class="card" onclick="showProduct('Simulador Completo P&P', 'El equipo definitivo. Estructura de aluminio, butaca de competición, y hardware de manejo (motor/base, volante y pedalera). Listo para conectar a tu PC o Consola (Plug & Play) y salir a la pista.', '$600.000 ARS')">
+                <img src="completo.jpg" alt="Simulador Completo">
+                <h3>Simulador Completo P&P</h3>
+                <p>Chasis, butaca, volante, pedales y motor. ¡Listo para usar!</p>
+                <button class="btn">Ver Detalle</button>
+            </div>
+        </div>
+
+        <div class="text-center" style="margin-top: 50px;">
+            <h2 class="section-title">Productos Adicionales & Upgrades</h2>
+        </div>
+        <div class="grid">
+            <div class="card" onclick="showProduct('Caja Secuencial / Cambios', 'Cajas de cambio en H y secuenciales de tacto real.', 'Consultar precio')">
+                <h3>Caja Secuencial y Shifters</h3>
+                <button class="btn">Ver Detalle</button>
+            </div>
+            <div class="card" onclick="showProduct('Pedaleras Load Cell', 'Pedales con célula de carga para una frenada precisa.', 'Consultar precio')">
+                <h3>Pedaleras y Upgrades</h3>
+                <button class="btn">Ver Detalle</button>
+            </div>
+            <div class="card" onclick="showProduct('Volantes y Motores Direct Drive', 'Bases y aros de distintas disciplinas (GT, F1, Rally).', 'Consultar precio')">
+                <h3>Motores y Volantes</h3>
+                <button class="btn">Ver Detalle</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="product-view">
+        <button class="btn" onclick="hideProduct()" style="background: var(--gray); margin-bottom: 20px; width: auto;">
+            <i class="fas fa-arrow-left"></i> Volver a Productos
+        </button>
+        <h1 id="detail-title">Nombre del Producto</h1>
+        <p id="detail-desc" style="font-size: 1.1rem; line-height: 1.6;">Descripción detallada.</p>
+        <h2 id="detail-price" style="color: var(--primary); font-size: 1.8rem;">Precio</h2>
+        
+        <div class="payment-methods">
+            <p>💳 Métodos de Pago: Transferencia Bancaria, Efectivo, Tarjetas de Crédito/Débito.</p>
+        </div>
+
+        <div class="shipping-info">
+            <strong><i class="fas fa-truck"></i> Información de Envío:</strong><br><br>
+            El costo de envío varía según tu ubicación geográfica.<br>
+            • <strong>Zonas cercanas:</strong> Entregamos la estructura completamente armada y lista.<br>
+            • <strong>Envíos a distancia:</strong> Se proveen todos los elementos embalados para un fácil montaje, incluyendo instrucciones detalladas elaboradas por nosotros.
+        </div>
+
+        <h3 style="margin-top: 30px;">¿Te interesa este producto? ¡Hablemos!</h3>
+        <p>Hacé clic en nuestros canales de contacto abajo para coordinar la compra o sacarte cualquier duda.</p>
+    </div>
+
+    <footer>
+        <p style="font-size: 1.2rem; margin-bottom: 20px;">Contáctanos en nuestras redes:</p>
+        <div class="social-links">
+            <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/5490000000000" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <p style="font-size: 0.9rem; margin-top: 25px;">&copy; 2026 Simuladores L&L. Diseñado por y para entusiastas.</p>
+    </footer>
+
+    <script>
+        function showProduct(title, desc, price) {
+            document.getElementById('home-view').style.display = 'none';
+            document.getElementById('product-view').style.display = 'block';
+            
+            document.getElementById('detail-title').innerText = title;
+            document.getElementById('detail-desc').innerText = desc;
+            document.getElementById('detail-price').innerText = price;
+            
+            window.scrollTo(0, 0);
+        }
+
+        function hideProduct() {
+            document.getElementById('product-view').style.display = 'none';
+            document.getElementById('home-view').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
