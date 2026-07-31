@@ -8,6 +8,8 @@
     <link rel="icon" href="logo_transparente1.png" type="image/png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.1.1/model-viewer.min.js"></script>
+    
     <style>
         :root {
             --primary: #d32f2f;
@@ -23,12 +25,15 @@
             color: var(--dark);
         }
         
-        /* Encabezado */
+        /* Encabezado Fijado */
         header {
             background-color: var(--dark);
             color: white;
-            padding: 1rem 15px; /* Agregado un poco de padding lateral */
+            padding: 1rem 15px;
             border-bottom: 4px solid var(--primary);
+            position: sticky; /* Mantiene el encabezado pegado */
+            top: 0; /* Lo fija en la parte superior (cero píxeles desde arriba) */
+            z-index: 1000; /* Asegura que siempre esté por encima del resto del contenido */
         }
         .header-content {
             display: flex;
@@ -54,6 +59,35 @@
             padding: 20px;
         }
         
+        /* Introducción */
+        .intro-description {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+        .intro-description h2 {
+            color: var(--primary);
+            margin-top: 0;
+            text-align: center;
+            font-size: 2rem;
+            border-bottom: 2px solid var(--primary);
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        .intro-description h3 {
+            color: var(--dark);
+            margin-top: 30px;
+            font-size: 1.3rem;
+        }
+        .intro-description p {
+            font-size: 1.05rem;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
         /* Sección Sobre Nosotros */
         .about {
             display: flex;
@@ -63,33 +97,45 @@
             padding: 30px;
             border-radius: 8px;
             box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            margin-bottom: 40px;
+            margin-top: 50px;
+            margin-bottom: 20px;
         }
         .about img {
-            width: 200px;
-            height: 200px;
+            width: 120px;
+            height: 120px;
             object-fit: cover;
             border-radius: 50%;
             border: 4px solid var(--primary);
-            flex-shrink: 0; /* Evita que la foto se deforme */
+            flex-shrink: 0;
         }
         .about-text h2 {
             color: var(--primary);
             margin-top: 0;
         }
         
-        /* Grilla de Productos */
+        /* Grilla de Productos Principal */
         h2.section-title {
             text-align: center;
             font-size: 2rem;
-            margin-bottom: 20px;
+            margin-bottom: 10px;
             border-bottom: 2px solid var(--primary);
             display: inline-block;
         }
+        
+        /* Subtítulos de Categoría */
+        .category-title {
+            text-align: left;
+            font-size: 1.4rem;
+            color: var(--dark);
+            margin: 40px 0 20px 0;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+        }
+
         .text-center { text-align: center; }
+        
         .grid {
             display: grid;
-            /* Se ajustó el mínimo a 250px para pantallas más chicas */
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 20px;
         }
@@ -103,7 +149,7 @@
             transition: transform 0.2s;
             display: flex;
             flex-direction: column;
-            justify-content: space-between; /* Alinea los botones al fondo */
+            justify-content: space-between;
         }
         .card:hover {
             transform: translateY(-5px);
@@ -116,6 +162,10 @@
             object-fit: cover;
             border-radius: 4px;
         }
+        .card h3 {
+            font-size: 1.1rem;
+            margin: 15px 0 5px 0;
+        }
         .btn {
             display: inline-block;
             background: var(--primary);
@@ -127,8 +177,9 @@
             border: none;
             cursor: pointer;
             font-size: 1rem;
-            width: 100%; /* Botón de ancho completo en tarjetas */
+            width: 100%;
             box-sizing: border-box;
+            font-weight: bold;
         }
         
         /* Vista de Producto Detalle */
@@ -139,6 +190,65 @@
             border-radius: 8px;
             box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         }
+        
+        .product-header {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+            align-items: flex-start;
+        }
+        .product-image-container {
+            flex: 1; 
+            max-width: 400px;
+        }
+        .product-image-container img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            object-fit: cover;
+        }
+        .product-info {
+            flex: 1.5; 
+        }
+        .product-info h1 {
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        .product-info h2 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        .product-info p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        /* Contenedor del Visor 3D */
+        .viewer-3d-container {
+            margin-top: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            border: 2px solid var(--primary);
+        }
+        .viewer-3d-container h3 {
+            background: var(--primary);
+            color: white;
+            margin: 0;
+            padding: 10px;
+            text-align: center;
+        }
+        model-viewer {
+            width: 100%;
+            height: 400px;
+            background-color: #e9ecef;
+            --poster-color: transparent;
+        }
+
         .shipping-info {
             background: #fff3cd;
             color: #856404;
@@ -157,14 +267,14 @@
         /* Footer / Contacto */
         footer {
             text-align: center;
-            margin-top: 40px;
+            margin-top: 20px;
             padding: 30px 20px;
             background-color: var(--dark);
             color: white;
         }
         .social-links a {
             color: white;
-            font-size: 2.5rem; /* Íconos un poco más grandes para tocarlos fácil en celular */
+            font-size: 2.5rem;
             margin: 0 15px;
             text-decoration: none;
             transition: color 0.2s;
@@ -173,54 +283,27 @@
             color: var(--primary);
         }
 
-        /* =========================================
-           ADAPTACIÓN PARA CELULARES Y TABLETS
-           ========================================= */
+        /* Adaptación Celulares */
         @media (max-width: 768px) {
-            .header-content {
-                flex-direction: column; /* Apila el logo y el título */
-                gap: 10px;
+            .header-content { flex-direction: column; gap: 10px; }
+            .header-logo { height: 50px; }
+            .header-content h1 { font-size: 1.5rem; }
+            .intro-description { padding: 20px; }
+            .about { flex-direction: column; text-align: center; padding: 20px; }
+            .about img { width: 100px; height: 100px; }
+            .container { padding: 15px; }
+            .grid { grid-template-columns: 1fr; }
+            #product-view { padding: 20px; }
+            
+            .product-header {
+                flex-direction: column;
+                gap: 15px;
             }
-            .header-logo {
-                height: 50px; /* Achica un poquito el logo */
-            }
-            .header-content h1 {
-                font-size: 1.5rem; /* Achica el título principal */
+            .product-image-container {
+                max-width: 100%;
             }
             
-            .about {
-                flex-direction: column; /* Pone la foto arriba y el texto abajo */
-                text-align: center;
-                padding: 20px;
-            }
-            .about img {
-                width: 150px; /* Achica la foto en celulares */
-                height: 150px;
-            }
-            .about-text h2 {
-                font-size: 1.5rem;
-            }
-
-            .container {
-                padding: 15px; /* Menos margen en los bordes de la pantalla */
-            }
-
-            h2.section-title {
-                font-size: 1.5rem;
-            }
-
-            .grid {
-                /* Fuerza a que haya una sola columna en celulares */
-                grid-template-columns: 1fr; 
-            }
-
-            #product-view {
-                padding: 20px;
-            }
-            
-            #detail-title {
-                font-size: 1.5rem;
-            }
+            model-viewer { height: 300px; }
         }
     </style>
 </head>
@@ -234,6 +317,112 @@
     </header>
 
     <div class="container" id="home-view">
+        
+        <section class="intro-description">
+            <div class="text-center">
+                <h2>SIMULADORES L&L</h2>
+            </div>
+            <p>Nuestros simuladores están diseñados para ofrecer una experiencia de conducción inmersiva, combinando ergonomía, resistencia y la posibilidad de adaptarse a las necesidades de cada piloto.</p>
+
+            <h3>¿POR QUÉ ELEGIRNOS?</h3>
+            <p>Todos los modelos cuentan con múltiples regulaciones para lograr una posición de manejo cómoda y realista, permitiendo que tanto principiantes como simracers experimentados encuentren el ajuste ideal.</p>
+            <p>Para quienes buscan la mejor relación entre calidad y precio, ofrecemos simuladores fabricados íntegramente en acero soldado. Su estructura robusta garantiza una gran rigidez y durabilidad, manteniendo un costo accesible sin sacrificar estabilidad. Además, el diseño permite separar el conjunto en dos módulos principales —cabina del asiento y conjunto de volante y pedales— facilitando el transporte y el almacenamiento cuando es necesario.</p>
+            <p>Para los usuarios que buscan el máximo nivel de personalización y practicidad, desarrollamos una línea construida con perfilería de aluminio Bosch. Este sistema ofrece una estructura liviana, extremadamente rígida y completamente modular, permitiendo desmontar, transportar y volver a montar el simulador con facilidad. Su diseño facilita el ajuste de cada componente, brindando una plataforma preparada para futuras mejoras y compatible con una amplia variedad de accesorios y periféricos.</p>
+            <p>Independientemente del modelo elegido, el objetivo es el mismo: ofrecer un simulador sólido, cómodo y ajustable que permita disfrutar una experiencia de conducción profesional desde el primer día, con una construcción pensada para durar y evolucionar junto a cada usuario.</p>
+        </section>
+
+        <div class="text-center">
+            <h2 class="section-title">Nuestros Productos</h2>
+        </div>
+        
+        <h3 class="category-title">Simulador Adaptable de Perfilería de Aluminio Bosch</h3>
+        <div class="grid">
+            <div class="card" onclick="openProduct('alum_gt_base')">
+                <img src="estructura.jpg" alt="Estructura Base">
+                <h3>Estructura Base</h3>
+                <p>Chasis de aluminio de alta resistencia.</p>
+                <button class="btn">Ver Detalle</button>
+            </div>
+            <div class="card" onclick="openProduct('alum_gt_butaca')">
+                <img src="estructura-butaca.jpg" alt="Estructura + Butaca">
+                <h3>Estructura + Butaca</h3>
+                <p>Chasis de aluminio + Butaca de competición.</p>
+                <button class="btn">Ver Detalle</button>
+            </div>
+            <div class="card" onclick="openProduct('alum_gt_completo')">
+                <img src="Aluminio-Base-Completo" alt="Simulador Completo">
+                <h3>Simulador Completo P&P</h3>
+                <p>Chasis, butaca, pedales, motor y volante.</p>
+                <button class="btn">Ver Detalle</button>
+            </div>
+        </div>
+
+        <h3 class="category-title">Simulador Adaptable de Perfilería de Acero</h3>
+        <div class="grid">
+            <div class="card" onclick="openProduct('acero_gt_base')">
+                <img src="estructura-acero.jpg" alt="Estructura Base Acero">
+                <h3>Estructura Base</h3>
+                <p>Chasis robusto en perfilería de acero.</p>
+                <button class="btn">Ver Detalle</button>
+            </div>
+            <div class="card" onclick="openProduct('acero_gt_butaca')">
+                <img src="estructura-acero-butaca.jpg" alt="Estructura + Butaca Acero">
+                <h3>Estructura + Butaca</h3>
+                <p>Chasis de acero + Butaca de competición.</p>
+                <button class="btn">Ver Detalle</button>
+            </div>
+            <div class="card" onclick="openProduct('acero_gt_completo')">
+                <img src="completo-acero.jpg" alt="Simulador Completo Acero">
+                <h3>Simulador Completo P&P</h3>
+                <p>Chasis, butaca, pedales, motor y volante.</p>
+                <button class="btn">Ver Detalle</button>
+            </div>
+        </div>
+
+        <h3 class="category-title">Cockpit de F1 de Perfilería de Aluminio Bosch-RexRoth</h3>
+        <div class="grid">
+            <div class="card" onclick="openProduct('alum_f1_base')">
+                <img src="f1-alum-base.jpg" alt="Estructura F1 Base">
+                <h3>Estructura Base F1</h3>
+                <p>Chasis de aluminio con posición de manejo F1.</p>
+                <button class="btn">Ver Detalle</button>
+            </div>
+            <div class="card" onclick="openProduct('alum_f1_butaca')">
+                <img src="f1-alum-butaca.jpg" alt="Estructura F1 + Butaca">
+                <h3>Estructura F1 + Butaca</h3>
+                <p>Chasis F1 + Butaca tipo fórmula.</p>
+                <button class="btn">Ver Detalle</button>
+            </div>
+            <div class="card" onclick="openProduct('alum_f1_completo')">
+                <img src="f1-alum-completo.jpg" alt="Simulador F1 Completo">
+                <h3>Simulador F1 Completo P&P</h3>
+                <p>Posición F1 con butaca, pedales, motor y aro.</p>
+                <button class="btn">Ver Detalle</button>
+            </div>
+        </div>
+
+        <h3 class="category-title">Cockpit de F1 de Perfilería de Acero</h3>
+        <div class="grid">
+            <div class="card" onclick="openProduct('acero_f1_base')">
+                <img src="f1-acero-base.jpg" alt="Estructura F1 Acero">
+                <h3>Estructura Base F1</h3>
+                <p>Chasis de acero con posición de fórmula.</p>
+                <button class="btn">Ver Detalle</button>
+            </div>
+            <div class="card" onclick="openProduct('acero_f1_butaca')">
+                <img src="f1-acero-butaca.jpg" alt="Estructura F1 Acero + Butaca">
+                <h3>Estructura F1 + Butaca</h3>
+                <p>Chasis de acero + Butaca tipo fórmula.</p>
+                <button class="btn">Ver Detalle</button>
+            </div>
+            <div class="card" onclick="openProduct('acero_f1_completo')">
+                <img src="f1-acero-completo.jpg" alt="Simulador F1 Acero Completo">
+                <h3>Simulador F1 Completo P&P</h3>
+                <p>Equipo completo con chasis F1 de acero.</p>
+                <button class="btn">Ver Detalle</button>
+            </div>
+        </div>
+
         <section class="about">
             <img src="foto-padre-hijo.jpg" alt="Lautaro y Adrián Logarzo">
             <div class="about-text">
@@ -243,61 +432,34 @@
             </div>
         </section>
 
-        <div class="text-center">
-            <h2 class="section-title">Nuestros Productos</h2>
-        </div>
-        <div class="grid">
-            <div class="card" onclick="showProduct('Estructura Base', 'Estructura construida íntegramente en perfilería de aluminio estructural BOSCH-REXROTH. Máxima rigidez y cero flexión. Compatible con la mayoría de volantes y pedales del mercado.', '$150.000 ARS')">
-                <img src="estructura.jpg" alt="Estructura Base">
-                <h3>Estructura Base (Aluminio)</h3>
-                <p>Perfilería BOSCH-REXROTH de alta resistencia.</p>
-                <button class="btn">Ver Detalle</button>
-            </div>
-            <div class="card" onclick="showProduct('Estructura + Butaca', 'Todo el diseño de nuestra estructura base de perfilería de aluminio, sumado a una butaca de competición ergonómica y regulable para que pases horas manejando con comodidad.', '$250.000 ARS')">
-                <img src="estructura-butaca.jpg" alt="Estructura + Butaca">
-                <h3>Estructura + Butaca</h3>
-                <p>Chasis de aluminio + Butaca de competición.</p>
-                <button class="btn">Ver Detalle</button>
-            </div>
-            <div class="card" onclick="showProduct('Simulador Completo P&P', 'El equipo definitivo. Estructura de aluminio, butaca de competición, y hardware de manejo (motor/base, volante y pedalera). Listo para conectar a tu PC o Consola (Plug & Play) y salir a la pista.', '$600.000 ARS')">
-                <img src="completo.jpg" alt="Simulador Completo">
-                <h3>Simulador Completo P&P</h3>
-                <p>Chasis, butaca, volante, pedales y motor. ¡Listo para usar!</p>
-                <button class="btn">Ver Detalle</button>
-            </div>
-        </div>
-
-        <div class="text-center" style="margin-top: 50px;">
-            <h2 class="section-title">Productos Adicionales & Upgrades</h2>
-        </div>
-        <div class="grid">
-            <div class="card" onclick="showProduct('Caja Secuencial / Cambios', 'Cajas de cambio en H y secuenciales de tacto real.', 'Consultar precio')">
-                <h3>Caja Secuencial y Shifters</h3>
-                <button class="btn">Ver Detalle</button>
-            </div>
-            <div class="card" onclick="showProduct('Pedaleras Load Cell', 'Pedales con célula de carga para una frenada precisa.', 'Consultar precio')">
-                <h3>Pedaleras y Upgrades</h3>
-                <button class="btn">Ver Detalle</button>
-            </div>
-            <div class="card" onclick="showProduct('Volantes y Motores Direct Drive', 'Bases y aros de distintas disciplinas (GT, F1, Rally).', 'Consultar precio')">
-                <h3>Motores y Volantes</h3>
-                <button class="btn">Ver Detalle</button>
-            </div>
-        </div>
     </div>
 
     <div class="container" id="product-view">
         <button class="btn" onclick="hideProduct()" style="background: var(--gray); margin-bottom: 20px; width: auto;">
             <i class="fas fa-arrow-left"></i> Volver a Productos
         </button>
-        <h1 id="detail-title">Nombre del Producto</h1>
-        <p id="detail-desc" style="font-size: 1.1rem; line-height: 1.6;">Descripción detallada.</p>
-        <h2 id="detail-price" style="color: var(--primary); font-size: 1.8rem;">Precio</h2>
         
-        <div class="payment-methods">
-            <p>💳 Métodos de Pago: Transferencia Bancaria, Efectivo, Tarjetas de Crédito/Débito.</p>
+        <div class="product-header">
+            <div class="product-image-container">
+                <img id="detail-image" src="" alt="Foto del Producto">
+            </div>
+            
+            <div class="product-info">
+                <h1 id="detail-title">Nombre del Producto</h1>
+                <h2 id="detail-price">Precio</h2>
+                <p id="detail-desc">Descripción detallada del producto.</p>
+                
+                <div class="payment-methods">
+                    <p>💳 Métodos de Pago: Transferencia Bancaria, Efectivo, Tarjetas de Crédito/Débito.</p>
+                </div>
+            </div>
+        </div> 
+        
+        <div class="viewer-3d-container" id="detail-3d-container" style="display: none;">
+            <h3>Vista 3D Interactiva (Girá y acercá el modelo)</h3>
+            <model-viewer id="detail-3d-model" src="" alt="Modelo 3D del Simulador" auto-rotate camera-controls shadow-intensity="1"></model-viewer>
         </div>
-
+        
         <div class="shipping-info">
             <strong><i class="fas fa-truck"></i> Información de Envío:</strong><br><br>
             El costo de envío varía según tu ubicación geográfica.<br>
@@ -319,20 +481,122 @@
     </footer>
 
     <script>
-        function showProduct(title, desc, price) {
+        const database = {
+            'alum_gt_base': {
+                title: 'Estructura Base (Aluminio Bosch)',
+                desc: 'Estructura construida íntegramente en perfilería de aluminio estructural BOSCH-REXROTH. Máxima rigidez y cero flexión. Posición adaptable tipo GT/Rally.',
+                price: '$150.000 ARS',
+                image: 'Aluminio-Base-Estructura.png',
+                model3d: null 
+            },
+            'alum_gt_butaca': {
+                title: 'Estructura + Butaca (Aluminio Bosch)',
+                desc: 'Todo el diseño de nuestra estructura base de aluminio BOSCH, sumado a una butaca de competición ergonómica y regulable para horas de manejo.',
+                price: '$250.000 ARS',
+                image: 'Aluminio-Base-Butaca.png',
+                model3d: null 
+            },
+            'alum_gt_completo': {
+                title: 'Simulador Completo P&P (Aluminio Bosch)',
+                desc: 'El equipo definitivo. Estructura de aluminio, butaca de competición, y hardware de manejo (motor, volante y pedales). Listo para conectar (Plug & Play).',
+                price: '$600.000 ARS',
+                image: 'Aluminio-Base-Completo.png',
+                model3d: 'Aluminio-Base-Completo.glb' 
+            },
+            'acero_gt_base': {
+                title: 'Estructura Base (Acero)',
+                desc: 'Estructura sólida construida en perfilería de acero. Una opción ultra rígida y duradera con posición de manejo estándar.',
+                price: 'Consultar Precio',
+                image: 'Acero-Base-Estructura.png',
+                model3d: null 
+            },
+            'acero_gt_butaca': {
+                title: 'Estructura + Butaca (Acero)',
+                desc: 'Chasis de perfilería de acero acompañado de una butaca deportiva para asegurar una postura correcta durante la conducción virtual.',
+                price: 'Consultar Precio',
+                image: 'Acero-Base-Butaca.png',
+                model3d: null 
+            },
+            'acero_gt_completo': {
+                title: 'Simulador Completo P&P (Acero)',
+                desc: 'Chasis de acero, butaca, volante, pedales y motor. Todo preconfigurado y listo para que salgas a la pista en tu PC o consola.',
+                price: 'Consultar Precio',
+                image: 'Acero-Base-Completo.png',
+                model3d: 'Acero-Base-Completo.glb' 
+            },
+            'alum_f1_base': {
+                title: 'Cockpit F1 Base (Aluminio Bosch)',
+                desc: 'Diseño específico para replicar la postura de manejo de un Fórmula 1. Fabricado en perfilería de aluminio estructural BOSCH-REXROTH.',
+                price: 'Consultar Precio',
+                image: 'f1-alum-base.jpg',
+                model3d: null 
+            },
+            'alum_f1_butaca': {
+                title: 'Cockpit F1 + Butaca (Aluminio Bosch)',
+                desc: 'Estructura F1 de aluminio estructural equipada con butaca reclinada especial para monoplazas.',
+                price: 'Consultar Precio',
+                image: 'f1-alum-butaca.jpg',
+                model3d: null 
+            },
+            'alum_f1_completo': {
+                title: 'Simulador F1 Completo P&P (Aluminio)',
+                desc: 'La experiencia F1 definitiva. Chasis de aluminio, butaca tipo fórmula, pedales, base Direct Drive y aro de F1 listos para usar.',
+                price: 'Consultar Precio',
+                image: 'f1-alum-completo.jpg',
+                model3d: null 
+            },
+            'acero_f1_base': {
+                title: 'Cockpit F1 Base (Acero)',
+                desc: 'Nuestra estructura para monoplazas fabricada en resistente perfilería de acero. Postura baja e inmersiva.',
+                price: 'Consultar Precio',
+                image: 'f1-acero-base.jpg',
+                model3d: null 
+            },
+            'acero_f1_butaca': {
+                title: 'Cockpit F1 + Butaca (Acero)',
+                desc: 'Chasis F1 en acero junto a la butaca diseñada a medida para sentirte dentro del monoplaza.',
+                price: 'Consultar Precio',
+                image: 'f1-acero-butaca.jpg',
+                model3d: null 
+            },
+            'acero_f1_completo': {
+                title: 'Simulador F1 Completo P&P (Acero)',
+                desc: 'Paquete Plug & Play sobre chasis de acero F1. Incluye butaca, pedales, motor y volante estilo fórmula.',
+                price: 'Consultar Precio',
+                image: 'f1-acero-completo.jpg',
+                model3d: null 
+            }
+        };
+
+        function openProduct(idProducto) {
+            const prod = database[idProducto];
+            
+            document.getElementById('detail-title').innerText = prod.title;
+            document.getElementById('detail-desc').innerText = prod.desc;
+            document.getElementById('detail-price').innerText = prod.price;
+            
+            document.getElementById('detail-image').src = prod.image;
+
+            const viewerContainer = document.getElementById('detail-3d-container');
+            const modelViewer = document.getElementById('detail-3d-model');
+            
+            if (prod.model3d !== null) {
+                viewerContainer.style.display = 'block';
+                modelViewer.src = prod.model3d;
+            } else {
+                viewerContainer.style.display = 'none';
+                modelViewer.src = ''; 
+            }
+
             document.getElementById('home-view').style.display = 'none';
             document.getElementById('product-view').style.display = 'block';
-            
-            document.getElementById('detail-title').innerText = title;
-            document.getElementById('detail-desc').innerText = desc;
-            document.getElementById('detail-price').innerText = price;
-            
             window.scrollTo(0, 0);
         }
 
         function hideProduct() {
             document.getElementById('product-view').style.display = 'none';
             document.getElementById('home-view').style.display = 'block';
+            document.getElementById('detail-3d-model').src = '';
         }
     </script>
 </body>
